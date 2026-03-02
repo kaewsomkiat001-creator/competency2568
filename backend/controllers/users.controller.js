@@ -30,9 +30,10 @@ exports.list = async (req, res, next) => {
   try {
     // กรณี admin เห็นทั้งหมด
     if (req.user?.role === "admin") {
-      const items = await db("users")
-        .select("id", "name_th", "email", "role", "created_at")
-        .orderBy("id", "desc");
+      const items = await db("users as u")
+        .leftJoin("departments as d", "u.department_id", "d.id")
+        .select("u.id", "u.name_th", "u.email", "u.role", "u.status", "u.department_id", "u.org_group_id", "u.created_at", "d.name_th as department_name")
+        .orderBy("u.id", "desc");
       return res.json({ success: true, items, total: items.length });
     }
 
@@ -88,7 +89,7 @@ exports.get = async (req, res, next) => {
  */
 exports.create = async (req, res, next) => {
   try {
-    const { name_th, email, password, role = "evaluatee" } = req.body || {};
+    const { name_th, email, password, role = "evaluatee", department_id, org_group_id, status } = req.body || {};
 
     // 1) ตรวจว่ามีฟิลด์จำเป็นไหม
     if (!name_th || !email || !password) {
@@ -109,12 +110,11 @@ exports.create = async (req, res, next) => {
     const password_hash = await bcrypt.hash(password, 10);
 
     // 4) insert และอ่านกลับมาเพื่อส่งให้ client
-    const [insertId] = await db("users").insert({
-      name_th,
-      email,
-      password_hash,
-      role,
-    });
+    const insertPayload = { name_th, email, password_hash, role };
+    if (department_id != null) insertPayload.department_id = department_id;
+    if (org_group_id != null) insertPayload.org_group_id = org_group_id;
+    if (status != null) insertPayload.status = status;
+    const [insertId] = await db("users").insert(insertPayload);
     const created = await db("users")
       .select("id", "name_th", "email", "role", "created_at")
       .where({ id: insertId })
@@ -139,13 +139,16 @@ exports.update = async (req, res, next) => {
     const id = req.params.id;
     if (!id) return res.status(400).json({ success: false, message: "Missing user ID" });
 
-    const { name_th, email, role, password } = req.body || {};
+    const { name_th, email, role, password, department_id, org_group_id, status } = req.body || {};
     const payload = {};
 
     // 1) เก็บเฉพาะฟิลด์ที่ส่งเข้ามา (ไม่บังคับต้องส่งครบ)
     if (name_th != null) payload.name_th = name_th;
     if (email != null) payload.email = email;
     if (role != null) payload.role = role;
+    if (department_id !== undefined) payload.department_id = department_id;
+    if (org_group_id !== undefined) payload.org_group_id = org_group_id;
+    if (status != null) payload.status = status;
 
     // 2) ถ้าเปลี่ยนรหัสผ่าน -> แฮชใหม่
     if (password && password.trim() !== "") {

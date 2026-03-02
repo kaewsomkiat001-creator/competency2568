@@ -27,7 +27,6 @@
                 required
               />
 
-              <!-- ✅ ช่อง Password ที่สามารถแสดง/ซ่อน -->
               <v-text-field
                 :type="showPassword ? 'text' : 'password'"
                 label="Password"
@@ -65,7 +64,6 @@
                 >
                   Cancel
                 </v-btn>
-                <!-- เปลี่ยนเป็นคลิกตรงๆ และให้ type=button -->
                 <v-btn
                   type="button"
                   color="primary"
@@ -84,15 +82,18 @@
 </template>
 
 <script setup>
+definePageMeta({ layout: 'admin', middleware: ['auth', 'role'], requiredRole: 'admin' })
+
 import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRuntimeConfig } from "#imports";
 import axios from "axios";
 
 const router = useRouter();
+const config = useRuntimeConfig();
 const errorMsg = ref("");
-const showPassword = ref(false); // ✅ state สำหรับ toggle แสดง/ซ่อนรหัสผ่าน
+const showPassword = ref(false);
 
-const token = localStorage.getItem("auth_token"); // ดูชื่อ key ให้ตรงกับที่เก็บไว้
+const token = localStorage.getItem("auth_token");
 
 const vals = ref({
   name_th: "",
@@ -105,7 +106,7 @@ const roles = ["evaluatee", "evaluator", "admin"];
 const handleSubmit = async () => {
   try {
     await axios.post(
-      "http://localhost:7000/api/users",
+      `${config.public.apiBase}/api/users`,
       {
         name_th: vals.value.name_th,
         email: vals.value.email,

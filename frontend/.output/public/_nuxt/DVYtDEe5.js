@@ -1,0 +1,1 @@
+import{_ as a,c as o,a as e,o as s}from"#entry";const c={},n={class:"p-6"};function r(l,t){return s(),o("div",n,[...t[0]||(t[0]=[e("h1",{class:"text-2xl font-bold"}," 📋 Evaluation Page ",-1),e("p",{class:"mt-2 text-gray-600"}," ถ้าเห็นหน้านี้ แปลว่า route ทำงานแล้ว ",-1)])])}const d=a(c,[["render",r]]);export{d as default};

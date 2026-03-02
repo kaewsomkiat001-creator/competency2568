@@ -37,6 +37,8 @@ services:
 
   api:
     build: ./backend
+    container_name: competency2568-api
+    command: npm run start          # ⭐ เพิ่มบรรทัดนี้
     env_file:
       - ./backend/.env
     ports:
@@ -46,20 +48,25 @@ services:
         condition: service_started
     networks: [fsnet]
     volumes:
-      - ./backend/uploads:/app/uploads
+      - ./backend:/app              # ⭐ mount โค้ดทั้งหมด
+      - /app/node_modules
 
   frontend:
     build: ./frontend
     environment:
-    
+      NUXT_PUBLIC_API_BASE: 'http://localhost:7000'
       NITRO_PORT: 3000
   
     ports:
       - "3000:3000"
-     
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.nuxt
     depends_on:
       - api
     networks: [fsnet]
+
 
 volumes:
   db_data:

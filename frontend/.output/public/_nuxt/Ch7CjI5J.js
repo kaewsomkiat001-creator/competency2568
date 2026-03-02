@@ -1,0 +1,1 @@
+import{c as t,a,o}from"#entry";const s={__name:"index",setup(l){return(n,e)=>(o(),t("div",null,[...e[0]||(e[0]=[a("h1",{class:"text-h5 mb-2"},"Evaluation (Evaluator)",-1),a("p",null,"เลือกเมนูด้านซ้ายเพื่อเริ่มการประเมินผู้ถูกประเมิน",-1)])]))}};export{s as default};

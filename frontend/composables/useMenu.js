@@ -13,62 +13,74 @@ const MAP = {
     {
       label: 'MAIN',
       items: [
-        { label: 'Dashboard', to: '/',              icon: 'mdi-view-dashboard-outline' },
-        { label: 'Upload',    to: '/upload',        icon: 'mdi-tray-arrow-up' },
+        { label: 'Dashboard', to: '/admin', icon: 'mdi-view-dashboard-outline' },
       ]
     },
     {
-      label: 'MANAGEMENT',
+      label: 'จัดการผู้ใช้',
       items: [
-        { label: 'Users',         to: '/users',            icon: 'mdi-account-cog-outline' },
-        { label: 'Periods',       to: '/admin/periods',    icon: 'mdi-calendar-range' },
-        { label: 'Topics',        to: '/admin/topics',     icon: 'mdi-format-list-bulleted' },
-        { label: 'Assignments',   to: '/admin/assignments',icon: 'mdi-account-multiple-check' },
-        { label: 'Monitor',       to: '/admin/monitor',    icon: 'mdi-progress-check' },
-        { label: 'Reports',       to: '/reports',          icon: 'mdi-chart-areaspline' },
-        { label: 'Settings',      to: '/settings',         icon: 'mdi-cog-outline' },
-        { label: 'API Docs', href: 'http://localhost:7000/docs', target: '_blank', icon: 'mdi-book-open-outline' },
+        { label: 'กรรมการ', to: '/admin/users?role=evaluator', icon: 'mdi-account-tie' },
+        { label: 'บุคลากร', to: '/admin/users?role=evaluatee', icon: 'mdi-account-school' },
+      ]
+    },
+    {
+      label: 'จัดการการประเมิน',
+      items: [
+        { label: 'Periods', to: '/admin/periods', icon: 'mdi-calendar-range' },
+        { label: 'Topics & Indicators', to: '/admin/topics', icon: 'mdi-book-open-variant' },
+        { label: 'Assignments', to: '/admin/assignments', icon: 'mdi-account-multiple-check' },
+        { label: 'Monitor', to: '/admin/monitor', icon: 'mdi-progress-check' },
+      ]
+    },
+    {
+      label: 'ตรวจสอบเอกสาร',
+      items: [
+        { label: 'ตรวจสอบไฟล์', to: '/admin/approvals', icon: 'mdi-file-check-outline' },
+      ]
+    },
+    {
+      label: 'REPORTS',
+      items: [
+        { label: 'Results', to: '/admin/results', icon: 'mdi-chart-box-outline' },
+        { label: 'Normalized 60', to: '/reports/normalized', icon: 'mdi-chart-arc' },
+      ]
+    },
+    {
+      label: 'ACCOUNT',
+      items: [
+        { label: 'Profile', to: '/admin/profile', icon: 'mdi-account' },
       ]
     }
   ],
 
   evaluator: [
     {
-      label: 'MAIN',
-      items: [
-        { label: 'Dashboard', to: '/',       icon: 'mdi-view-dashboard-outline' },
-        { label: 'Upload',    to: '/upload', icon: 'mdi-tray-arrow-up' },
-      ]
-    },
-    {
       label: 'EVALUATION',
       items: [
-        { label: 'Assigned Tasks',  to: '/eval/tasks',   icon: 'mdi-clipboard-check-outline' },
-        { label: 'Scoring',         to: '/eval/scoring', icon: 'mdi-lead-pencil' },
-        { label: 'Results',         to: '/eval/results', icon: 'mdi-file-check-outline' },
-        { label: 'Users',           to: '/users',        icon: 'mdi-account-multiple-outline' },
-        { label: 'API Docs', href: 'http://localhost:7000/docs', target: '_blank', icon: 'mdi-book-open-outline' },
+        { label: 'Dashboard', to: '/eval', icon: 'mdi-view-dashboard-outline' },
+        { label: 'รายชื่อผู้ถูกประเมิน', to: '/eval/evaluatees', icon: 'mdi-account-group' },
+        { label: 'Assigned Tasks', to: '/eval/tasks', icon: 'mdi-clipboard-check-outline' },
+        { label: 'Results', to: '/eval/results', icon: 'mdi-file-check-outline' },
+        { label: 'History', to: '/eval/history', icon: 'mdi-history' },
+        { label: 'Profile', to: '/eval/profile', icon: 'mdi-account' },
       ]
     }
   ],
 
   user: [
     {
-      label: 'MAIN',
-      items: [
-        { label: 'Dashboard', to: '/',           icon: 'mdi-view-dashboard-outline' },
-        { label: 'Upload',    to: '/upload',     icon: 'mdi-tray-arrow-up' }, // ✅ บังคับมีแน่
-      ]
-    },
-    {
       label: 'MY EVALUATION',
       items: [
-        { label: 'Profile',         to: '/me',             icon: 'mdi-account' },
-        { label: 'Indicators',      to: '/me/indicators',  icon: 'mdi-format-list-bulleted-square' },
-        { label: 'Self Assessment', to: '/me/self-score',  icon: 'mdi-star-check-outline' },
-        { label: 'Progress',        to: '/me/progress',    icon: 'mdi-progress-clock' },
-        { label: 'Export',          to: '/me/export',      icon: 'mdi-tray-arrow-down' },
-        { label: 'Feedback',        to: '/me/feedback',    icon: 'mdi-message-draw' },
+        { label: 'หน้าแรก', to: '/me', icon: 'mdi-home' },
+        { label: 'รายชื่อผู้ประเมิน', to: '/me/evaluators', icon: 'mdi-account-tie' },
+        { label: 'ข้อมูลส่วนตัว', to: '/me/profile', icon: 'mdi-account' },
+        { label: 'ตัวชี้วัด', to: '/me/indicators', icon: 'mdi-format-list-bulleted-square' },
+        { label: 'ผลการประเมิน', to: '/me/evaluation', icon: 'mdi-clipboard-text-outline' },
+        { label: 'คะแนน', to: '/me/self-score', icon: 'mdi-star-check-outline' },
+        { label: 'อัปโหลดหลักฐาน', to: '/me/evidence', icon: 'mdi-cloud-upload-outline' },
+        { label: 'ความคืบหน้า', to: '/me/progress', icon: 'mdi-progress-clock' },
+        { label: 'ข้อเสนอแนะ', to: '/me/feedback', icon: 'mdi-message-draw' },
+        { label: 'รายงานส่วนบุคคล', to: '/me/report', icon: 'mdi-file-chart-outline' },
       ]
     }
   ]

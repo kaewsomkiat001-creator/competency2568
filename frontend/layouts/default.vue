@@ -1,11 +1,25 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { useMenu } from '~/composables/useMenu'  // มีอยู่แล้วในโปรเจกต์ครู
-// TODO: โหลด role จาก store/cookie หลัง login จริง
-const role = ref('user') // 'admin' | 'evaluator' | 'user'
-const { menu } = useMenu(role)                   // จะคืนเมนูตามบทบาทให้อัตโนมัติ :contentReference[oaicite:5]{index=5}
+import { ref, computed, onMounted } from 'vue'
+import { useMenu } from '~/composables/useMenu'
+import { useAuthStore } from '~/stores/auth'
+
 const drawer = ref(true)
+
+// 👤 ดึง user จาก Pinia store (sync กันทั้งระบบ)
+const auth = useAuthStore()
+
+// 🔑 role จะเปลี่ยนตาม user.role
+const role = computed(() => auth.user?.role || 'user')
+
+// 📂 เมนูจะเปลี่ยนตาม role อัตโนมัติ
+const { menu } = useMenu(role)
+
+// 🔒 Guard: ถ้าไม่มี user → redirect login
+onMounted(() => {
+  if (!auth.isLogged) navigateTo('/login')
+})
 </script>
+
 
 <template>
   <v-app>

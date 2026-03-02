@@ -50,6 +50,15 @@ app.use(
 const userRoutes = require("./routes/users.routes");
 const authRoutes = require("./routes/auth.routes");
 const uploadRoutes = require("./routes/upload.routes");
+const periodRoutes = require("./routes/periods.routes");
+const indicatorRoutes = require("./routes/indicators.routes");
+const evidenceTypeRoutes = require("./routes/evidence-types.routes");
+const assignmentRoutes = require("./routes/assignments.routes");
+const evaluationResultRoutes = require("./routes/evaluation-results.routes");
+
+
+
+
 
 // http://localhost:7000/api/auth/login
 // app.use('/api/auth', require('./routes/auth.routes'));
@@ -62,6 +71,14 @@ app.use("/api/upload", uploadRoutes);
 
 // << เส้นทางสำหรับ Period/Indicator/EvidenceType และ POST /attachments
 app.use("/api", attachmentsApi);           // จะได้ /api/periods/active, /api/indicators, ...
+app.use("/api", periodRoutes);
+app.use("/api", indicatorRoutes);
+app.use("/api", evidenceTypeRoutes);
+app.use("/api", assignmentRoutes);
+app.use("/api", evaluationResultRoutes);
+
+
+
 
 
 app.use((req, res, next) => {

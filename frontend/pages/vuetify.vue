@@ -16,12 +16,12 @@
     ></v-progress-circular>
 
     <v-progress-circular
-      color="green"
+      color="purple"
       indeterminate
     ></v-progress-circular>
 
     <v-progress-circular
-      color="amber"
+      color="deep-purple"
       indeterminate
     ></v-progress-circular>
   </div>

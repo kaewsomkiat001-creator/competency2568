@@ -47,14 +47,14 @@ function logout() {
         <!-- Stats Cards -->
         <v-row v-if="!loading" dense>
           <v-col cols="12" md="4">
-            <v-card variant="tonal" color="indigo">
+            <v-card variant="tonal" color="deep-purple">
               <v-card-title>ไฟล์หลักฐาน</v-card-title>
               <v-card-text class="text-h5">{{ stats.uploads }}</v-card-text>
             </v-card>
           </v-col>
 
           <v-col cols="12" md="4">
-            <v-card variant="tonal" color="green">
+            <v-card variant="tonal" color="deep-purple">
               <v-card-title>การประเมินทั้งหมด</v-card-title>
               <v-card-text class="text-h5">{{ stats.evaluations }}</v-card-text>
             </v-card>

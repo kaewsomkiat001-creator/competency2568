@@ -1,4 +1,6 @@
 <script setup>
+definePageMeta({ layout: 'admin', middleware: ['auth', 'role'], requiredRole: 'admin' })
+
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from '~/stores/auth'

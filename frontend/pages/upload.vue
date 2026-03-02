@@ -1,6 +1,6 @@
 <!-- pages/upload.vue -->
 <script setup>
-definePageMeta({ layout: 'dashboard' })
+definePageMeta({ layout: 'admin', middleware: ['auth', 'role'], requiredRole: 'admin' })
 
 import { ref, computed, watch, onMounted } from 'vue'
 import { useAuthStore } from '~/stores/auth'
@@ -129,7 +129,7 @@ async function submit() {
   fd.append('period_id', form.value.period_id)
   fd.append('indicator_id', form.value.indicator_id)
   fd.append('evidence_type_id', form.value.evidence_type_id)
-  if (auth.role === 'evaluator' && form.value.evaluatee_id) {
+  if ((auth.role === 'evaluator' || auth.role === 'admin') && form.value.evaluatee_id) {
     fd.append('evaluatee_id', form.value.evaluatee_id)
   }
   if (form.value.note) fd.append('note', form.value.note)
@@ -214,11 +214,11 @@ onMounted(init)
               persistent-hint
             />
             <v-text-field
-              v-if="auth.role === 'evaluator'"
+              v-if="auth.role === 'evaluator' || auth.role === 'admin'"
               v-model="form.evaluatee_id"
-              label="Evaluatee ID (กรณีอัปโหลดแทน)"
+              label="Evaluatee ID (ระบุ ID ของผู้ถูกประเมิน)"
               density="comfortable" class="mb-3"
-              hint="ต้องเป็นคู่ที่ถูกมอบหมายในงวดนี้" persistent-hint
+              hint="ระบุ ID ของผู้ถูกประเมินที่ต้องการอัปโหลดแทน" persistent-hint
             />
             <v-textarea v-model="form.note" label="หมายเหตุ/คำอธิบายไฟล์ (ไม่บังคับ)"
               auto-grow rows="2" density="comfortable" class="mb-3"/>

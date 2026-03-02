@@ -92,7 +92,7 @@
     </v-app-bar>
 
     <!-- Content -->
-    <v-main class="bg-gray-50">
+    <v-main style="background: #FFFAF5;">
       <div class="p-4 lg:p-6">
         <slot />
       </div>
